@@ -1,112 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Konduru Kartheek Kumar — Portfolio</title>
-<link rel="icon" href="assets/profile.jpg">
-<style>
-  :root{
-    --bg:#0b1020; --fg:#e8ecf1; --muted:#9aa3b2; --card:#11162a;
-    --brand1:#6a11cb; --brand2:#2575fc; --ring:rgba(37,117,252,.5);
-    --radius:16px; --shadow:0 12px 30px rgba(0,0,0,.28);
-    --accent: linear-gradient(90deg,var(--brand1),var(--brand2));
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#f7f9fc; --fg:#0b1020; --muted:#475569; --card:#ffffff; --shadow:0 10px 30px rgba(2,6,23,.08); }
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;scroll-behavior:smooth}
-  a{color:inherit;text-decoration:none}
-  .container{width:min(1120px,92%);margin-inline:auto}
-  /* Header / Navbar */
-  header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(11,16,32,.9),rgba(11,16,32,.55));backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
-  nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-  .brand{display:flex;align-items:center;gap:1rem;min-width:0}
-  .brand img{width:140px;height:140px;border-radius:24px;border:2px solid #2575fc;object-fit:cover;box-shadow:0 6px 18px rgba(37,117,252,.25)}
-  .brand .meta{min-width:0}
-  .brand h1{font-size:1.35rem;margin:.1rem 0 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand p{margin:.25rem 0 0 0;color:var(--muted);font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nav-right{display:flex;align-items:center;gap:.6rem;white-space:nowrap}
-  .nav-links{display:flex;gap:.4rem;align-items:center}
-  .nav-links a{padding:.55rem .7rem;border-radius:.6rem;position:relative;font-weight:600;color:var(--fg);opacity:.9}
-  .nav-links a:hover{opacity:1}
-  .nav-links a.active{color:#dfe9ff}
-  .nav-links a.active::after{
-    content:"";position:absolute;left:10%;right:10%;bottom:4px;height:2px;
-    background:var(--accent);border-radius:2px;
-  }
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-radius:.8rem;border:1px solid rgba(148,163,184,.25);background:var(--accent);color:#fff;font-weight:700;box-shadow:var(--shadow);transition:.25s transform;white-space:nowrap}
-  .btn:hover{transform:translateY(-2px)}
-  /* Hamburger */
-  .hamburger{display:none;flex-direction:column;gap:4px;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,.3);border-radius:10px;background:transparent;color:var(--fg)}
-  .hamburger span{width:20px;height:2px;background:#cbd5e1;border-radius:1px}
-  /* Mobile menu panel */
-  .mobile{display:none;flex-direction:column;gap:.5rem;padding:.6rem 0}
-  .mobile a{padding:.6rem .75rem;border-radius:.6rem}
-  .mobile .btn{width:100%;justify-content:center}
-  /* Layout / Sections */
-  main section{padding:2rem 0; scroll-margin-top:110px;}
-  h2.section{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 1rem;background:var(--accent);-webkit-background-clip:text;color:transparent}
-  .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem}
-  .muted{color:var(--muted)}
-  /* Skills */
-  .skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-  .skill{display:flex;align-items:center;gap:.7rem;padding:.75rem;border:1px solid rgba(148,163,184,.2);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));transition:transform .2s,border-color .2s}
-  .skill:hover{transform:translateY(-2px);border-color:var(--ring)}
-  .skill svg{width:28px;height:28px;flex:0 0 28px}
-  .skill strong{font-size:.98rem}
-  /* Projects */
-  .projects{display:grid;grid-template-columns:1fr;gap:1rem}
-  .project{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start}
-  @media (max-width:720px){ .project{grid-template-columns:1fr} }
-  .p-title{margin:.1rem 0 .2rem 0;font-size:1.1rem}
-  .p-meta{color:var(--muted);margin:.2rem 0 .7rem 0}
-  .p-actions{display:flex;gap:.6rem;flex-wrap:wrap}
-  .p-btn{padding:.55rem .8rem;border-radius:.7rem;border:1px solid rgba(148,163,184,.3);font-weight:700;background:transparent;color:var(--fg)}
-  .p-btn.primary{background:var(--accent);color:#fff;border-color:transparent}
-  .p-details{overflow:hidden;max-height:0;transition:max-height .35s ease,padding .35s ease;padding:0 .2rem;color:var(--fg)}
-  .p-details.open{padding-top:.8rem}
-  .p-details ul{margin:.5rem 0 0 1.1rem}
-  .p-details .tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-  .p-details .tech .chip{font-size:.85rem;padding:.35rem .55rem;border:1px solid rgba(148,163,184,.25);border-radius:999px;color:var(--muted)}
-  /* Timeline (Experience & Certifications) */
-  .timeline{position:relative;padding-left:1.2rem}
-  .timeline:before{content:"";position:absolute;left:.3rem;top:.2rem;bottom:.2rem;width:2px;background:var(--accent)}
-  .tl-item{position:relative;margin:0 0 1rem}
-  /* Remove blue dots */
-  .tl-item:before{content:none !important;}
-  footer{padding:1.6rem 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);text-align:center}
-  /* Reveal Animations */
-  .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
-  .reveal.show{opacity:1;transform:none}
-  /* Responsiveness */
-  @media (max-width:1050px){
-    .brand img{width:120px;height:120px}
-  }
-  @media (max-width:900px){
-    .brand img{width:110px;height:110px}
-    .nav-right{display:none}
-    .hamburger{display:flex}
-    .mobile{display:flex}
-  }
-</style>
-</head>
-<body>
-<header>
-  <div class="container">
-    <nav>
-      <div class="brand">
-        <img src="assets/image.png" alt="Profile Photo">
-        <div class="meta">
-          <h1>Konduru Kartheek Kumar</h1>
-          <p>Python Full Stack Developer <br>(Django · React · SQL)</p>
-        </div>
-      </div>
 
-      <!-- Desktop nav -->
-      <div class="nav-right">
-        <div class="nav-links" id="navLinks">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Konduru Kartheek Kumar — Portfolio</title>
+  <link rel="icon" href="assets/profile.jpg">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --fg: #e8ecf1;
+      --muted: #9aa3b2;
+      --card: #11162a;
+      --brand1: #6a11cb;
+      --brand2: #2575fc;
+      --ring: rgba(37, 117, 252, .5);
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, .28);
+      --accent: linear-gradient(90deg, var(--brand1), var(--brand2));
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f9fc;
+        --fg: #0b1020;
+        --muted: #475569;
+        --card: #ffffff;
+        --shadow: 0 10px 30px rgba(2, 6, 23, .08);
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      scroll-behavior: smooth
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin-inline: auto
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, rgba(11, 16, 32, .9), rgba(11, 16, 32, .55));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .8rem 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0
+    }
+
+    .brand img {
+      width: 140px;
+      height: 140px;
+      border-radius: 24px;
+      border: 2px solid #2575fc;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(37, 117, 252, .25)
+    }
+
+    .brand .meta {
+      min-width: 0
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      margin: .1rem 0 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .brand p {
+      margin: .25rem 0 0 0;
+      color: var(--muted);
+      font-size: .98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      white-space: nowrap
+    }
+
+    .nav-links {
+      display: flex;
+      gap: .4rem;
+      align-items: center
+    }
+
+    .nav-links a {
+      padding: .55rem .7rem;
+      border-radius: .6rem;
+      position: relative;
+      font-weight: 600;
+      color: var(--fg);
+      opacity: .9
+    }
+
+    .nav-links a:hover {
+      opacity: 1
+    }
+
+    .nav-links a.active {
+      color: #dfe9ff
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 4px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1rem;
+      border-radius: .8rem;
+      border: 1px solid rgba(148, 163, 184, .25);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      transition: .25s transform;
+      white-space: nowrap
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--fg)
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+      background: #cbd5e1;
+      border-radius: 1px
+    }
+
+    /* Mobile menu panel */
+    .mobile {
+      display: none;
+      flex-direction: column;
+      gap: .5rem;
+      padding: .6rem 0
+    }
+
+    .mobile a {
+      padding: .6rem .75rem;
+      border-radius: .6rem
+    }
+
+    .mobile .btn {
+      width: 100%;
+      justify-content: center
+    }
+
+    /* Layout / Sections */
+    main section {
+      padding: 2rem 0;
+      scroll-margin-top: 110px;
+    }
+
+    h2.section {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      margin: 0 0 1rem;
+      background: var(--accent);
+      -webkit-background-clip: text;
+      color: transparent
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px
+    }
+
+    .skill {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .75rem;
+      border: 1px solid rgba(148, 163, 184, .2);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
+      transition: transform .2s, border-color .2s
+    }
+
+    .skill:hover {
+      transform: translateY(-2px);
+      border-color: var(--ring)
+    }
+
+    .skill svg {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px
+    }
+
+    .skill strong {
+      font-size: .98rem
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start
+    }
+
+    @media (max-width:720px) {
+      .project {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .p-title {
+      margin: .1rem 0 .2rem 0;
+      font-size: 1.1rem
+    }
+
+    .p-meta {
+      color: var(--muted);
+      margin: .2rem 0 .7rem 0
+    }
+
+    .p-actions {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap
+    }
+
+    .p-btn {
+      padding: .55rem .8rem;
+      border-radius: .7rem;
+      border: 1px solid rgba(148, 163, 184, .3);
+      font-weight: 700;
+      background: transparent;
+      color: var(--fg)
+    }
+
+    .p-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent
+    }
+
+    .p-details {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .35s ease, padding .35s ease;
+      padding: 0 .2rem;
+      color: var(--fg)
+    }
+
+    .p-details.open {
+      padding-top: .8rem
+    }
+
+    .p-details ul {
+      margin: .5rem 0 0 1.1rem
+    }
+
+    .p-details .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .6rem
+    }
+
+    .p-details .tech .chip {
+      font-size: .85rem;
+      padding: .35rem .55rem;
+      border: 1px solid rgba(148, 163, 184, .25);
+      border-radius: 999px;
+      color: var(--muted)
+    }
+
+    /* Timeline (Experience & Certifications) */
+    .timeline {
+      position: relative;
+      padding-left: 1.2rem
+    }
+
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: .3rem;
+      top: .2rem;
+      bottom: .2rem;
+      width: 2px;
+      background: var(--accent)
+    }
+
+    .tl-item {
+      position: relative;
+      margin: 0 0 1rem
+    }
+
+    /* Remove blue dots */
+    .tl-item:before {
+      content: none !important;
+    }
+
+    footer {
+      padding: 1.6rem 0;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      color: var(--muted);
+      text-align: center
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: none
+    }
+
+    /* Responsiveness */
+    @media (max-width:1050px) {
+      .brand img {
+        width: 120px;
+        height: 120px
+      }
+    }
+
+    @media (max-width:900px) {
+      .brand img {
+        width: 110px;
+        height: 110px
+      }
+
+      .nav-right {
+        display: none
+      }
+
+      .hamburger {
+        display: flex
+      }
+
+      .mobile {
+        display: flex
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img src="assets/image.png" alt="Profile Photo">
+          <div class="meta">
+            <h1>K.Kartheek </h1>
+            <p>
+              Python Full Stack Developer <br>
+              <span style="color:#2575fc; font-weight:600;">(Django · React · SQL)</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop nav -->
+        <div class="nav-right">
+          <div class="nav-links" id="navLinks">
+            <a href="#about" data-section="about">About</a>
+            <a href="#skills" data-section="skills">Skills</a>
+            <a href="#projects" data-section="projects">Projects</a>
+            <a href="#experience" data-section="experience">Experience</a>
+            <a href="#certifications" data-section="certifications">Certifications</a>
+            <a href="#contact" data-section="contact">Contact</a>
+          </div>
+          <a class="btn" href="assets/Konduru_Kartheek_Kumar_Resume.pdf" download>Download Resume</a>
+        </div>
+
+        <!-- Mobile button -->
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <!-- Mobile menu panel -->
+      <div class="container mobile" id="mobileMenu" style="display:none;">
+        <div class="nav-links" style="flex-direction:column;gap:.2rem">
           <a href="#about" data-section="about">About</a>
           <a href="#skills" data-section="skills">Skills</a>
           <a href="#projects" data-section="projects">Projects</a>
@@ -116,281 +469,328 @@
         </div>
         <a class="btn" href="assets/Konduru_Kartheek_Kumar_Resume.pdf" download>Download Resume</a>
       </div>
+    </div>
+  </header>
 
-      <!-- Mobile button -->
-      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-
-    <!-- Mobile menu panel -->
-    <div class="container mobile" id="mobileMenu" style="display:none;">
-      <div class="nav-links" style="flex-direction:column;gap:.2rem">
-        <a href="#about" data-section="about">About</a>
-        <a href="#skills" data-section="skills">Skills</a>
-        <a href="#projects" data-section="projects">Projects</a>
-        <a href="#experience" data-section="experience">Experience</a>
-        <a href="#certifications" data-section="certifications">Certifications</a>
-        <a href="#contact" data-section="contact">Contact</a>
+  <main class="container">
+    <!-- About -->
+    <section id="about" class="reveal">
+      <h2 class="section">About</h2>
+      <div class="card">
+        <p>Results-driven developer crafting scalable web apps and APIs with <b>Django</b>, <b>React</b>, and
+          <b>SQL</b>. I value clean architecture, performance, accessibility, and an excellent developer experience.
+          Actively seeking roles where I can build product features end-to-end and collaborate in fast-moving teams.</p>
       </div>
-      <a class="btn" href="assets/Konduru_Kartheek_Kumar_Resume.pdf" download>Download Resume</a>
-    </div>
-  </div>
-</header>
+    </section>
 
-<main class="container">
-  <!-- About -->
-  <section id="about" class="reveal">
-    <h2 class="section">About</h2>
-    <div class="card">
-      <p>Results-driven developer crafting scalable web apps and APIs with <b>Django</b>, <b>React</b>, and <b>SQL</b>. I value clean architecture, performance, accessibility, and an excellent developer experience. Actively seeking roles where I can build product features end-to-end and collaborate in fast-moving teams.</p>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills" class="reveal">
-    <h2 class="section">Skills</h2>
-    <div class="card">
-      <div class="skills-wrap">
-        <!-- Python -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3776AB"/><stop offset="1" stop-color="#4B8BBE"/></linearGradient></defs><path fill="url(#g1)" d="M32 6c10 0 10 6 10 6v6H22c-6 0-8 4-8 8v6c0 4 2 8 8 8h8v-6H24a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4h18V12S42 6 32 6z"/><path fill="#FFE873" d="M32 58c-10 0-10-6-10-6v-6h20c6 0 8-4 8-8v-6c0-4-2-8-8-8h-8v6h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H26v8s0 6 10 6z"/></svg>
-          <strong>Python</strong>
-        </div>
-        <!-- Django -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8" fill="#0C4B33"/><text x="50%" y="54%" text-anchor="middle" font-size="26" fill="#fff" font-family="Segoe UI,Arial">dj</text></svg>
-          <strong>Django</strong>
-        </div>
-        <!-- React -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="6" fill="#61DAFB"/><g fill="none" stroke="#61DAFB" stroke-width="3"><ellipse cx="32" cy="32" rx="20" ry="8"/><ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(120 32 32)"/></g></svg>
-          <strong>React</strong>
-        </div>
-        <!-- HTML5 -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#E34F26" d="M10 6l6 52 16 6 16-6 6-52z"/><path fill="#fff" d="M32 54l12-4 4-38H32z"/></svg>
-          <strong>HTML5</strong>
-        </div>
-        <!-- CSS3 -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1572B6" d="M10 6l6 52 16 6 16-6 6-52z"/><path fill="#fff" d="M32 54l12-4 4-38H32z"/></svg>
-          <strong>CSS3</strong>
-        </div>
-        <!-- JavaScript -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="6" fill="#F7DF1E"/><text x="50%" y="57%" text-anchor="middle" font-size="24" fill="#222" font-family="Segoe UI,Arial">JS</text></svg>
-          <strong>JavaScript</strong>
-        </div>
-        <!-- SQL -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="16" rx="18" ry="8" fill="#5B8DEF"/><path d="M14 16v24c0 4 8 8 18 8s18-4 18-8V16" fill="#5B8DEF" opacity=".8"/></svg>
-          <strong>SQL</strong>
-        </div>
-        <!-- REST APIs -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="20" width="48" height="24" rx="6" fill="#22C55E"/><circle cx="20" cy="32" r="4" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="44" cy="32" r="4" fill="#fff"/></svg>
-          <strong>REST APIs</strong>
-        </div>
-        <!-- Git -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="8" fill="#F05133"/><circle cx="24" cy="24" r="4" fill="#fff"/><circle cx="40" cy="40" r="4" fill="#fff"/><circle cx="40" cy="24" r="4" fill="#fff"/><path d="M24 24l16 16M40 24v16" stroke="#fff" stroke-width="3"/></svg>
-          <strong>Git & GitHub</strong>
-        </div>
-        <!-- Responsive -->
-        <div class="skill">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="44" height="30" rx="4" fill="#7C3AED"/><rect x="28" y="48" width="8" height="4" rx="1" fill="#7C3AED"/><rect x="22" y="20" width="12" height="18" rx="2" fill="#A78BFA"/></svg>
-          <strong>Responsive Design</strong>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects" class="reveal">
-    <h2 class="section">Projects</h2>
-    <div class="projects">
-
-      <!-- Food Donation Platform -->
-      <article class="card project">
-        <div>
-          <h3 class="p-title">Food Donation Platform</h3>
-          <div class="p-meta">Django · SQL · Tailwind · Leaflet</div>
-          <div class="p-actions">
-            <a class="p-btn primary" href="https://food-donation-platform-1-cmsx.onrender.com/" target="_blank" rel="noopener">View Live</a>
-            <button class="p-btn more" data-target="#food-details">More Info ▼</button>
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <h2 class="section">Skills</h2>
+      <div class="card">
+        <div class="skills-wrap">
+          <!-- Python -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#3776AB" />
+                  <stop offset="1" stop-color="#4B8BBE" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#g1)"
+                d="M32 6c10 0 10 6 10 6v6H22c-6 0-8 4-8 8v6c0 4 2 8 8 8h8v-6H24a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4h18V12S42 6 32 6z" />
+              <path fill="#FFE873"
+                d="M32 58c-10 0-10-6-10-6v-6h20c6 0 8-4 8-8v-6c0-4-2-8-8-8h-8v6h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H26v8s0 6 10 6z" />
+            </svg>
+            <strong>Python</strong>
           </div>
-          <div id="food-details" class="p-details">
-            <p>A platform that connects food donors with NGOs. Includes secure auth, donor/NGO dashboards, CRUD flows, and live map tracking using Leaflet + OpenStreetMap.</p>
-            <ul>
-              <li>Automated matching & notifications reduced manual coordination.</li>
-              <li>Admin tools for verifying & tracking donations.</li>
-              <li>Mobile-first responsive UI with Tailwind.</li>
-            </ul>
-            <div class="tech">
-              <span class="chip">Django</span><span class="chip">SQLite/PostgreSQL</span>
-              <span class="chip">Tailwind CSS</span><span class="chip">Leaflet</span>
+          <!-- Django -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="8" width="48" height="48" rx="8" fill="#0C4B33" /><text x="50%" y="54%"
+                text-anchor="middle" font-size="26" fill="#fff" font-family="Segoe UI,Arial">dj</text>
+            </svg>
+            <strong>Django</strong>
+          </div>
+          <!-- React -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="6" fill="#61DAFB" />
+              <g fill="none" stroke="#61DAFB" stroke-width="3">
+                <ellipse cx="32" cy="32" rx="20" ry="8" />
+                <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(60 32 32)" />
+                <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(120 32 32)" />
+              </g>
+            </svg>
+            <strong>React</strong>
+          </div>
+          <!-- HTML5 -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path fill="#E34F26" d="M10 6l6 52 16 6 16-6 6-52z" />
+              <path fill="#fff" d="M32 54l12-4 4-38H32z" />
+            </svg>
+            <strong>HTML5</strong>
+          </div>
+          <!-- CSS3 -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path fill="#1572B6" d="M10 6l6 52 16 6 16-6 6-52z" />
+              <path fill="#fff" d="M32 54l12-4 4-38H32z" />
+            </svg>
+            <strong>CSS3</strong>
+          </div>
+          <!-- JavaScript -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="8" width="48" height="48" rx="6" fill="#F7DF1E" /><text x="50%" y="57%"
+                text-anchor="middle" font-size="24" fill="#222" font-family="Segoe UI,Arial">JS</text>
+            </svg>
+            <strong>JavaScript</strong>
+          </div>
+          <!-- SQL -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="32" cy="16" rx="18" ry="8" fill="#5B8DEF" />
+              <path d="M14 16v24c0 4 8 8 18 8s18-4 18-8V16" fill="#5B8DEF" opacity=".8" />
+            </svg>
+            <strong>SQL</strong>
+          </div>
+          <!-- REST APIs -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="20" width="48" height="24" rx="6" fill="#22C55E" />
+              <circle cx="20" cy="32" r="4" fill="#fff" />
+              <circle cx="32" cy="32" r="4" fill="#fff" />
+              <circle cx="44" cy="32" r="4" fill="#fff" />
+            </svg>
+            <strong>REST APIs</strong>
+          </div>
+          <!-- Git -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="10" y="10" width="44" height="44" rx="8" fill="#F05133" />
+              <circle cx="24" cy="24" r="4" fill="#fff" />
+              <circle cx="40" cy="40" r="4" fill="#fff" />
+              <circle cx="40" cy="24" r="4" fill="#fff" />
+              <path d="M24 24l16 16M40 24v16" stroke="#fff" stroke-width="3" />
+            </svg>
+            <strong>Git & GitHub</strong>
+          </div>
+          <!-- Responsive -->
+          <div class="skill">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="10" y="16" width="44" height="30" rx="4" fill="#7C3AED" />
+              <rect x="28" y="48" width="8" height="4" rx="1" fill="#7C3AED" />
+              <rect x="22" y="20" width="12" height="18" rx="2" fill="#A78BFA" />
+            </svg>
+            <strong>Responsive Design</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <h2 class="section">Projects</h2>
+      <div class="projects">
+
+        <!-- Food Donation Platform -->
+        <article class="card project">
+          <div>
+            <h3 class="p-title">Food Donation Platform</h3>
+            <div class="p-meta">Django · SQL · Tailwind · Leaflet</div>
+            <div class="p-actions">
+              <a class="p-btn primary" href="https://food-donation-platform-1-cmsx.onrender.com/" target="_blank"
+                rel="noopener">View Live</a>
+              <button class="p-btn more" data-target="#food-details">More Info ▼</button>
+            </div>
+            <div id="food-details" class="p-details">
+              <p>A platform that connects food donors with NGOs. Includes secure auth, donor/NGO dashboards, CRUD flows,
+                and live map tracking using Leaflet + OpenStreetMap.</p>
+              <ul>
+                <li>Automated matching & notifications reduced manual coordination.</li>
+                <li>Admin tools for verifying & tracking donations.</li>
+                <li>Mobile-first responsive UI with Tailwind.</li>
+              </ul>
+              <div class="tech">
+                <span class="chip">Django</span><span class="chip">SQLite/PostgreSQL</span>
+                <span class="chip">Tailwind CSS</span><span class="chip">Leaflet</span>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Smart Code Assistant -->
-      <article class="card project">
-        <div>
-          <h3 class="p-title">Smart Code Assistant</h3>
-          <div class="p-meta">React · JS · Vercel</div>
-          <div class="p-actions">
-            <a class="p-btn primary" href="https://smartcode-assistent.vercel.app/" target="_blank" rel="noopener">View Live</a>
-            <button class="p-btn more" data-target="#smart-details">More Info ▼</button>
-          </div>
-          <div id="smart-details" class="p-details">
-            <p>Front-end UI that assists developers with quick debugging hints, syntax highlighting, and efficient rendering logic for smoother editing.</p>
-            <ul>
-              <li>Developed a Smart Code Assignment system that automatically evaluates coding submissions for accuracy and efficiency..</li>
-              <li>Implemented multi-language support (Python, C, Java) with real-time output comparison.</li>
-              <li>Provided instant performance feedback to help users improve their code quality.</li>
-            </ul>
-            <div class="tech">
-              <span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">Vercel</span>
+        <!-- Smart Code Assistant -->
+        <article class="card project">
+          <div>
+            <h3 class="p-title">Smart Code Assistant</h3>
+            <div class="p-meta">React · JS · Vercel</div>
+            <div class="p-actions">
+              <a class="p-btn primary" href="https://smartcode-assistent.vercel.app/" target="_blank"
+                rel="noopener">View Live</a>
+              <button class="p-btn more" data-target="#smart-details">More Info ▼</button>
+            </div>
+            <div id="smart-details" class="p-details">
+              <p>Front-end UI that assists developers with quick debugging hints, syntax highlighting, and efficient
+                rendering logic for smoother editing.</p>
+              <ul>
+                <li>Developed a Smart Code Assignment system that automatically evaluates coding submissions for
+                  accuracy and efficiency..</li>
+                <li>Implemented multi-language support (Python, C, Java) with real-time output comparison.</li>
+                <li>Provided instant performance feedback to help users improve their code quality.</li>
+              </ul>
+              <div class="tech">
+                <span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">Vercel</span>
+              </div>
             </div>
           </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="reveal">
+      <h2 class="section">Experience</h2>
+      <div class="card timeline">
+        <div class="tl-item">
+          <h3>Bluestock — Software Developer Intern (Co-Team Lead) <span class="muted">· Mar 2025 — Mar 2025</span></h3>
+          <ul>
+            <li>Led a 4-member frontend team to design and develop dynamic dashboards using <b>JavaScript</b>,
+              <b>Tailwind CSS</b>, <b>HTML</b>, and <b>CSS</b>.</li>
+            <li>Managed version control using <b>Git/GitHub</b> and conducted regular <b>code reviews</b> to ensure code
+              quality and collaboration.</li>
+            <li>Prepared project documentation, technical reports, and <b>PowerPoint presentations</b> for weekly sprint
+              meetings.</li>
+            <li>Collaborated cross-functionally to deliver project milestones within deadlines while maintaining UI/UX
+              consistency.</li>
+          </ul>
         </div>
-      </article>
 
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience" class="reveal">
-    <h2 class="section">Experience</h2>
-    <div class="card timeline">
-      <div class="tl-item">
-        <h3>Bluestock — Software Developer Intern (Co-Team Lead) <span class="muted">· Mar 2025 — Mar 2025</span></h3>
-        <ul>
-          <li>Led a 4-member frontend team to design and develop dynamic dashboards using <b>JavaScript</b>, <b>Tailwind CSS</b>, <b>HTML</b>, and <b>CSS</b>.</li>
-          <li>Managed version control using <b>Git/GitHub</b> and conducted regular <b>code reviews</b> to ensure code quality and collaboration.</li>
-          <li>Prepared project documentation, technical reports, and <b>PowerPoint presentations</b> for weekly sprint meetings.</li>
-          <li>Collaborated cross-functionally to deliver project milestones within deadlines while maintaining UI/UX consistency.</li>
-        </ul>
+        <div class="tl-item">
+          <h3>Bharat Intern — Web Development Intern <span class="muted">· Jun 2024 — Aug 2024</span></h3>
+          <ul>
+            <li>Developed fully responsive web applications including a <b>Weather App</b> and <b>Netflix Clone</b>
+              using <b>HTML</b>, <b>CSS</b>, and <b>JavaScript</b>.</li>
+            <li>Integrated third-party <b>REST APIs</b> for real-time data fetching and display.</li>
+            <li>Improved website load performance and optimized layouts for mobile and tablet screens.</li>
+            <li>Gained hands-on experience in <b>frontend debugging</b>, <b>UI design</b>, and <b>responsive web
+                principles</b>.</li>
+          </ul>
+        </div>
       </div>
+    </section>
 
-      <div class="tl-item">
-        <h3>Bharat Intern — Web Development Intern <span class="muted">· Jun 2024 — Aug 2024</span></h3>
-        <ul>
-          <li>Developed fully responsive web applications including a <b>Weather App</b> and <b>Netflix Clone</b> using <b>HTML</b>, <b>CSS</b>, and <b>JavaScript</b>.</li>
-          <li>Integrated third-party <b>REST APIs</b> for real-time data fetching and display.</li>
-          <li>Improved website load performance and optimized layouts for mobile and tablet screens.</li>
-          <li>Gained hands-on experience in <b>frontend debugging</b>, <b>UI design</b>, and <b>responsive web principles</b>.</li>
-        </ul>
+    <!-- Certifications -->
+    <section id="certifications" class="reveal">
+      <h2 class="section">Certifications</h2>
+      <div class="card timeline">
+        <div class="tl-item">
+          <h3>Deloitte Australia — Technology Job Simulation <span class="muted">· May 2025</span></h3>
+          <p>Completed the Deloitte Technology Virtual Job Simulation on <b>Forage</b>, demonstrating technical
+            problem-solving, data analysis, and stakeholder communication skills.</p>
+          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_tzHumLR5AGkmfQyqv_1747719031980_completion_certificate.pdf"
+            target="_blank" rel="noopener" class="p-btn primary" style="margin-top:.5rem;">View Certificate</a>
+        </div>
+
+        <div class="tl-item">
+          <h3>edX Professional Certificate — Communication Skills and Teamwork <span class="muted">· May 2024</span>
+          </h3>
+          <p>Earned a professional certification from <b>edX</b> focused on teamwork, collaboration, and communication
+            in professional settings, improving cross-functional effectiveness.</p>
+          <a href="https://courses.edx.org/certificates/bff7096eeb2548fdba0e78f41dffc630" target="_blank" rel="noopener"
+            class="p-btn primary" style="margin-top:.5rem;">View Certificate</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Certifications -->
-  <section id="certifications" class="reveal">
-    <h2 class="section">Certifications</h2>
-    <div class="card timeline">
-      <div class="tl-item">
-        <h3>Deloitte Australia — Technology Job Simulation <span class="muted">· May 2025</span></h3>
-        <p>Completed the Deloitte Technology Virtual Job Simulation on <b>Forage</b>, demonstrating technical problem-solving, data analysis, and stakeholder communication skills.</p>
-        <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_tzHumLR5AGkmfQyqv_1747719031980_completion_certificate.pdf" 
-           target="_blank" rel="noopener" 
-           class="p-btn primary" style="margin-top:.5rem;">View Certificate</a>
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h2 class="section">Contact</h2>
+      <div class="card">
+        <p>Open to internships and full-time roles. Reach me here:</p>
+        <div class="links" style="margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.6rem">
+          <a class="btn" href="assets/Konduru_Kartheek_Kumar_Resume.pdf" download>Download Resume</a>
+          <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--fg)"
+            href="mailto:karthikkumar10161@gmail.com">Email</a>
+          <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--fg)"
+            href="https://github.com/kartheek453" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--fg)"
+            href="https://www.linkedin.com/in/k-kartheek-kumar-7b3a97276/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="tl-item">
-        <h3>edX Professional Certificate — Communication Skills and Teamwork <span class="muted">· May 2024</span></h3>
-        <p>Earned a professional certification from <b>edX</b> focused on teamwork, collaboration, and communication in professional settings, improving cross-functional effectiveness.</p>
-        <a href="https://courses.edx.org/certificates/bff7096eeb2548fdba0e78f41dffc630" 
-           target="_blank" rel="noopener" 
-           class="p-btn primary" style="margin-top:.5rem;">View Certificate</a>
-      </div>
-    </div>
-  </section>
+  <footer>
+    © <span id="y"></span> Konduru Kartheek Kumar — All Rights Reserved
+  </footer>
 
-  <!-- Contact -->
-  <section id="contact" class="reveal">
-    <h2 class="section">Contact</h2>
-    <div class="card">
-      <p>Open to internships and full-time roles. Reach me here:</p>
-      <div class="links" style="margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.6rem">
-        <a class="btn" href="assets/Konduru_Kartheek_Kumar_Resume.pdf" download>Download Resume</a>
-        <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--fg)" href="mailto:karthikkumar10161@gmail.com">Email</a>
-        <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--fg)" href="https://github.com/kartheek453" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--fg)" href="https://www.linkedin.com/in/k-kartheek-kumar-7b3a97276/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-</main>
+  <script>
+    // year
+    document.getElementById('y').textContent = new Date().getFullYear();
 
-<footer>
-  © <span id="y"></span> Konduru Kartheek Kumar — All Rights Reserved
-</footer>
-
-<script>
-  // year
-  document.getElementById('y').textContent = new Date().getFullYear();
-
-  // Mobile menu toggle
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    const open = mobileMenu.style.display === 'flex';
-    mobileMenu.style.display = open ? 'none' : 'flex';
-    hamburger.setAttribute('aria-expanded', !open);
-  });
-  // Close mobile menu on link click
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> {
-    mobileMenu.style.display = 'none';
-    hamburger.setAttribute('aria-expanded', 'false');
-  }));
-
-  // Reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => revealObs.observe(el));
-
-  // Project More Info toggles
-  function setDetailsHeight(el, open) {
-    if(open){
-      el.classList.add('open');
-      el.style.maxHeight = el.scrollHeight + 'px';
-    } else {
-      el.style.maxHeight = 0;
-      el.addEventListener('transitionend', () => el.classList.remove('open'), { once: true });
-    }
-  }
-  document.querySelectorAll('.p-btn.more').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sel = btn.getAttribute('data-target');
-      const details = document.querySelector(sel);
-      const isOpen = details.classList.contains('open');
-      setDetailsHeight(details, !isOpen);
-      btn.textContent = isOpen ? 'More Info ▼' : 'Hide Info ▲';
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.style.display === 'flex';
+      mobileMenu.style.display = open ? 'none' : 'flex';
+      hamburger.setAttribute('aria-expanded', !open);
     });
-  });
-  window.addEventListener('resize', () => {
-    document.querySelectorAll('.p-details.open').forEach(d => d.style.maxHeight = d.scrollHeight + 'px');
-  });
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.style.display = 'none';
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
 
-  // Active section highlighting in nav (desktop & mobile)
-  const sections = ['about','skills','projects','experience','certifications','contact'];
-  const allNavLinks = document.querySelectorAll('[data-section]');
-  const sectionEls = sections.map(id => document.getElementById(id));
-  const setActive = (id) => {
-    allNavLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-section') === id));
-  };
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        setActive(entry.target.id);
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // Project More Info toggles
+    function setDetailsHeight(el, open) {
+      if (open) {
+        el.classList.add('open');
+        el.style.maxHeight = el.scrollHeight + 'px';
+      } else {
+        el.style.maxHeight = 0;
+        el.addEventListener('transitionend', () => el.classList.remove('open'), { once: true });
       }
+    }
+    document.querySelectorAll('.p-btn.more').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sel = btn.getAttribute('data-target');
+        const details = document.querySelector(sel);
+        const isOpen = details.classList.contains('open');
+        setDetailsHeight(details, !isOpen);
+        btn.textContent = isOpen ? 'More Info ▼' : 'Hide Info ▲';
+      });
     });
-  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
-  sectionEls.forEach(el => spy.observe(el));
-</script>
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.p-details.open').forEach(d => d.style.maxHeight = d.scrollHeight + 'px');
+    });
+
+    // Active section highlighting in nav (desktop & mobile)
+    const sections = ['about', 'skills', 'projects', 'experience', 'certifications', 'contact'];
+    const allNavLinks = document.querySelectorAll('[data-section]');
+    const sectionEls = sections.map(id => document.getElementById(id));
+    const setActive = (id) => {
+      allNavLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-section') === id));
+    };
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+    sectionEls.forEach(el => spy.observe(el));
+  </script>
 </body>
+
 </html>
